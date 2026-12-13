@@ -1,0 +1,18 @@
+{
+  "eventId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "eventType": "account.created",
+  "entityType": "Account",
+  "schemaVersion": 1,
+  "occurredAt": "2026-11-27T14:03:22Z",
+  "source": "desktop",
+  "correlationId": "3f1d2a64-8b0e-4c5a-9e7f-1a2b3c4d5e6f",
+  "payload": {
+    "pgId": 42,
+    "data": {
+      "customerPgId": 7,
+      "number": "0001-23456-7",
+      "status": "ATIVA",
+      "openedAt": "2026-11-27T14:03:20Z"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <persistence-unit name="backoffice" transaction-type="RESOURCE_LOCAL">
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.Cartao</class>
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.Cliente</class>
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.Conta</class>
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.DecisaoRisco</class>
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.Dispositivo</class>
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.Endereco</class>
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.Estabelecimento</class>
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.RegraRisco</class>
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.Transacao</class>
+        <class>br.ufg.inf.graphtransactionrisk.desktop.modelo.UsoDispositivo</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/risco"/>
+            <property name="jakarta.persistence.jdbc.user" value="risco"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.physical_naming_strategy"
+                      value="org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl"/>
+        </properties>
+    </persistence-unit>
+</persistence>

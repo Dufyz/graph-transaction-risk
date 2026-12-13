@@ -1,0 +1,121 @@
+@startuml diagrama-classes-relacional
+title Modelo relacional - diagrama de classes (entidades JPA)
+
+skinparam classAttributeIconSize 0
+hide empty methods
+skinparam nodesep 60
+skinparam ranksep 70
+
+enum StatusConta {
+  ATIVA
+  BLOQUEADA
+  ENCERRADA
+}
+
+enum Decisao {
+  APROVAR
+  REVISAR
+  BLOQUEAR
+}
+
+class Cliente {
+  id : Long <<PK>>
+  name : String
+  document : String <<único>>
+  createdAt : Instant
+}
+
+class Endereco {
+  id : Long <<PK>>
+  street : String
+  number : String
+  city : String
+  state : String
+  zipCode : String
+}
+
+class Conta {
+  id : Long <<PK>>
+  number : String <<único>>
+  status : StatusConta
+  openedAt : Instant
+}
+
+class Cartao {
+  id : Long <<PK>>
+  lastDigits : String
+  brand : String
+  expiresAt : LocalDate
+}
+
+class Dispositivo {
+  id : Long <<PK>>
+  fingerprint : String <<único>>
+  os : String
+  firstSeenAt : Instant
+}
+
+class UsoDispositivo {
+  firstSeen : Instant
+  lastSeen : Instant
+  --
+  chave composta (conta, dispositivo)
+}
+
+class Estabelecimento {
+  id : Long <<PK>>
+  name : String
+  category : String
+}
+
+class Transacao {
+  id : Long <<PK>>
+  amount : BigDecimal
+  currency : String
+  timestamp : Instant
+  channel : String
+}
+
+class DecisaoRisco {
+  score : int
+  decision : Decisao
+  evaluatedAt : Instant
+  --
+  PK = FK da transação (1:1)
+}
+
+class RegraRisco {
+  id : Long <<PK>>
+  code : String <<único>>
+  description : String
+  weight : int
+}
+
+Cliente "1" -- "1" Endereco : possui >
+Cliente "1" -- "0..*" Conta : titular >
+Conta "1" -- "0..*" Cartao : emite >
+
+Conta "1" -- "0..*" UsoDispositivo
+Dispositivo "1" -- "0..*" UsoDispositivo
+note bottom of UsoDispositivo
+  N:M entre Conta e Dispositivo,
+  resolvida pela entidade associativa
+end note
+
+Conta "1" -- "0..*" Transacao : origem >
+Conta "1" -- "0..*" Transacao : destino >
+Cartao "0..1" -- "0..*" Transacao : paga com >
+Dispositivo "0..1" -- "0..*" Transacao : feita em >
+Estabelecimento "0..1" -- "0..*" Transacao : recebe >
+Estabelecimento "1" -- "1" Endereco : localizado em >
+
+Transacao "1" -- "0..1" DecisaoRisco : avaliada por >
+DecisaoRisco "0..*" -- "0..*" RegraRisco : regras disparadas
+note bottom of RegraRisco
+  N:M entre DecisaoRisco e RegraRisco
+  (tabela de junção decisao_regra)
+end note
+
+Conta ..> StatusConta
+DecisaoRisco ..> Decisao
+@enduml

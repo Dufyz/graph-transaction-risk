@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: risk-api
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${NEO4J_USER:neo4j}
+      password: ${NEO4J_PASSWORD:}
+
+redis:
+  uri: ${REDIS_URI:redis://localhost:6379}
+
+server:
+  port: ${API_PORT:8080}

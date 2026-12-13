@@ -1,0 +1,18 @@
+{
+  "eventId": "b2a1c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+  "eventType": "transaction.decided",
+  "entityType": "RiskDecision",
+  "schemaVersion": 1,
+  "occurredAt": "2026-11-27T14:05:10.250Z",
+  "source": "api",
+  "correlationId": "3f1d2a64-8b0e-4c5a-9e7f-1a2b3c4d5e6f",
+  "payload": {
+    "canonicalId": "9b2f5c1e-6a3d-4e8b-a1c7-2d4f8e0b1a33",
+    "data": {
+      "score": 70,
+      "decision": "BLOQUEAR",
+      "evaluatedAt": "2026-11-27T14:05:10.200Z",
+      "rules": ["VALOR_ALTO", "CICLO"]
+    }
+  }
+}

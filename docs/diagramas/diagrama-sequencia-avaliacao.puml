@@ -1,0 +1,61 @@
+@startuml diagrama-sequencia-avaliacao
+title Avaliação de transação - POST /transactions/evaluate
+
+autonumber
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+actor "Cliente da API" as cliente
+box "API REST (Spring Boot)" #F5F5F5
+  participant "Controllers REST" as controller
+  participant "risk-engine\nMotorRisco" as motor
+  participant "Regras" as regras
+  participant "Repositórios Neo4j" as repo
+end box
+database "Neo4j" as neo4j
+queue "Redis Pub/Sub\nspd.neo.events" as redis
+
+cliente -> controller : POST /transactions/evaluate\n{transação}
+activate controller
+controller -> motor : avaliar(transação)
+activate motor
+note right of motor : tempo limite: 300 ms
+
+par para cada regra
+  motor -> regras : dispara(transação)
+  activate regras
+  opt regra depende do histórico\n(VELOCIDADE, DISPOSITIVO_NOVO,\nDISPOSITIVO_COMPARTILHADO, CICLO)
+    regras -> repo : consulta do grafo
+    activate repo
+    repo -> neo4j : MATCH ... (Cypher)
+    neo4j --> repo : resultado
+    repo --> regras : resultado
+    deactivate repo
+  end
+  regras --> motor : disparou / não disparou
+  deactivate regras
+end
+
+alt todas as regras terminaram dentro do tempo limite
+  motor -> motor : score = soma dos pesos (máx. 100)
+  motor -> motor : decisão pela faixa do score\n(APROVAR / REVISAR / BLOQUEAR)
+else tempo esgotado ou falha de alguma regra
+  motor -> motor : score com as regras concluídas
+  motor -> motor : decisão no mínimo REVISAR\n+ código TEMPO_ESGOTADO
+end
+
+motor --> controller : avaliação (score, decisão, regras)
+deactivate motor
+
+controller -> repo : gravar decisão
+activate repo
+repo -> neo4j : MATCH (t:Transaction {id})\nSET t.score, t.decision, t.evaluatedAt
+neo4j --> repo : ok
+deactivate repo
+
+controller ->> redis : publica DecisaoRisco
+
+controller --> cliente : 200 OK\n{transactionId, score, decision, rules}
+deactivate controller
+
+@enduml

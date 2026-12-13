@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="br.ufg.inf.graphtransactionrisk.desktop.controlador.InvestigacaoControlador">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+    <left>
+        <VBox spacing="8" prefWidth="280">
+            <padding><Insets right="12"/></padding>
+            <Label text="Mínimo de contas por dispositivo"/>
+            <Spinner fx:id="minContasCampo" editable="true" maxWidth="Infinity"/>
+            <Button text="Buscar dispositivos compartilhados" onAction="#buscar" maxWidth="Infinity" defaultButton="true"/>
+            <ListView fx:id="dispositivosLista" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Circle radius="6" fill="#C0392B"/><Label text="Dispositivo analisado"/>
+            </HBox>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Circle radius="6" fill="#2E86C1"/><Label text="Conta (número e titular)"/>
+            </HBox>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Circle radius="6" fill="#E67E22"/><Label text="Outro dispositivo compartilhado"/>
+            </HBox>
+        </VBox>
+    </left>
+    <center>
+        <Pane fx:id="rede" minWidth="300" minHeight="300" style="-fx-background-color: white; -fx-border-color: #D5D8DC;"/>
+    </center>
+    <bottom>
+        <Label fx:id="situacaoRotulo" wrapText="true">
+            <padding><Insets top="8"/></padding>
+        </Label>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="br.ufg.inf.graphtransactionrisk.desktop.controlador.RevisaoControlador">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+    <center>
+        <TableView fx:id="tabela"/>
+    </center>
+    <right>
+        <VBox spacing="8" prefWidth="280">
+            <padding><Insets left="12"/></padding>
+            <Label text="Transações com decisão REVISAR" style="-fx-font-weight: bold;"/>
+            <Label fx:id="detalheRotulo" wrapText="true"/>
+            <HBox spacing="8">
+                <Button fx:id="aprovarBotao" text="Aprovar" onAction="#aprovar"/>
+                <Button fx:id="bloquearBotao" text="Bloquear" onAction="#bloquear"/>
+            </HBox>
+            <Button text="Atualizar fila" onAction="#recarregar"/>
+        </VBox>
+    </right>
+    <bottom>
+        <Label fx:id="situacaoRotulo" wrapText="true">
+            <padding><Insets top="8"/></padding>
+        </Label>
+    </bottom>
+</BorderPane>

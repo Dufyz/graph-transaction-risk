@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="br.ufg.inf.graphtransactionrisk.desktop.controlador.ClienteControlador">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+    <center>
+        <TableView fx:id="tabela"/>
+    </center>
+    <right>
+        <VBox spacing="8" prefWidth="280">
+            <padding><Insets left="12"/></padding>
+            <Label text="Nome"/><TextField fx:id="nomeCampo"/>
+            <Label text="Documento (CPF/CNPJ)"/><TextField fx:id="documentoCampo"/>
+            <Label text="Rua"/><TextField fx:id="ruaCampo"/>
+            <Label text="Número"/><TextField fx:id="numeroCampo"/>
+            <Label text="Cidade"/><TextField fx:id="cidadeCampo"/>
+            <Label text="UF"/><TextField fx:id="estadoCampo"/>
+            <Label text="CEP"/><TextField fx:id="cepCampo"/>
+            <HBox spacing="8">
+                <Button text="Novo" onAction="#novo"/>
+                <Button text="Salvar" onAction="#salvar" defaultButton="true"/>
+                <Button text="Excluir" onAction="#excluir"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>
